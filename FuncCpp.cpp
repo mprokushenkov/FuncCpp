@@ -1,7 +1,9 @@
-#include <iostream>
+#include <fmt/core.h>
+#include <fmt/ranges.h>
+
 #include <fstream>
-#include <vector>
 #include <string>
+#include <vector>
 
 using namespace std;
 
@@ -44,11 +46,5 @@ int main()
     };
 
     auto lines_count = count_lines_in_files(files);
-
-    for (auto num : lines_count)
-    {
-        cout << num << "  ";
-    }
-
-    cout << endl;
+    fmt::print("{}\n", lines_count);
 }
