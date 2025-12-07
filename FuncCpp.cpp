@@ -1,7 +1,9 @@
 #include <fmt/core.h>
 #include <fmt/ranges.h>
 
+#include <algorithm>
 #include <fstream>
+#include <iterator>
 #include <string>
 #include <vector>
 
@@ -9,19 +11,9 @@ using namespace std;
 
 static int count_lines(const string& file)
 {
-    char c = 0;
-    int line_count = 0;
     ifstream in(file);
-
-    while (in.get(c))
-    {
-        if (c == '\n')
-        {
-            ++line_count;
-        }
-    }
-
-    return line_count;
+    const int result = static_cast<int>(count(istreambuf_iterator<char>(in), istreambuf_iterator<char>(), '\n'));
+    return result;
 }
 
 static vector<int> count_lines_in_files(const vector<string>& files)
