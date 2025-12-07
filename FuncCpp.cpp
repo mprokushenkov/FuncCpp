@@ -1,20 +1,54 @@
-// FuncCpp.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+#include <fstream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+static int count_lines(const string& file)
+{
+    char c = 0;
+    int line_count = 0;
+    ifstream in(file);
+
+    while (in.get(c))
+    {
+        if (c == '\n')
+        {
+            ++line_count;
+        }
+    }
+
+    return line_count;
+}
+
+static vector<int> count_lines_in_files(const vector<string>& files)
+{
+    vector<int> results;
+
+    for (const auto& file : files)
+    {
+        results.push_back(count_lines(file));
+    }
+
+    return results;
+}
 
 int main()
 {
-    std::cout << "Hello World!\n";
+    vector<string> files
+    {
+     "c:\\Users\\mprok\\AppData\\Local\\nvim-data\\lsp.log",
+     "c:\\Users\\mprok\\AppData\\Local\\nvim-data\\luasnip.log",
+     "c:\\Users\\mprok\\AppData\\Local\\nvim-data\\mason.log"
+    };
+
+    auto lines_count = count_lines_in_files(files);
+
+    for (auto num : lines_count)
+    {
+        cout << num << "  ";
+    }
+
+    cout << endl;
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
