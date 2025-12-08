@@ -18,13 +18,8 @@ static int count_lines(const string& file)
 
 static vector<int> count_lines_in_files(const vector<string>& files)
 {
-    vector<int> results;
-
-    for (const auto& file : files)
-    {
-        results.push_back(count_lines(file));
-    }
-
+    vector<int> results(files.size());
+    transform(files.cbegin(), files.cend(), results.begin(), count_lines);
     return results;
 }
 
@@ -32,9 +27,9 @@ int main()
 {
     vector<string> files
     {
-     "c:\\Users\\mprok\\AppData\\Local\\nvim-data\\lsp.log",
-     "c:\\Users\\mprok\\AppData\\Local\\nvim-data\\luasnip.log",
-     "c:\\Users\\mprok\\AppData\\Local\\nvim-data\\mason.log"
+        "c:\\Users\\mprok\\AppData\\Local\\nvim-data\\lsp.log",
+        "c:\\Users\\mprok\\AppData\\Local\\nvim-data\\luasnip.log",
+        "c:\\Users\\mprok\\AppData\\Local\\nvim-data\\mason.log"
     };
 
     auto lines_count = count_lines_in_files(files);
