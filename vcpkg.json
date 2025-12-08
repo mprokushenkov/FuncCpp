@@ -1,6 +1,5 @@
 {
   "dependencies": [
-    "fmt",
-    "range-v3"
+    "fmt"
   ]
 }

@@ -4,23 +4,26 @@
 #include <algorithm>
 #include <fstream>
 #include <iterator>
+#include <ranges>
 #include <string>
 #include <vector>
 
 using namespace std;
 
-static int count_lines(const string& file)
+static ifstream open_file(const string& file_name)
 {
-    ifstream in(file);
-    const int result = static_cast<int>(count(istreambuf_iterator<char>(in), istreambuf_iterator<char>(), '\n'));
-    return result;
+    return ifstream(file_name);
+}
+
+static int count_lines(ifstream file)
+{
+    return static_cast<int>(count(istreambuf_iterator<char>(file), istreambuf_iterator<char>(), '\n'));
 }
 
 static vector<int> count_lines_in_files(const vector<string>& files)
 {
-    vector<int> results(files.size());
-    transform(files.cbegin(), files.cend(), results.begin(), count_lines);
-    return results;
+    auto view = files | views::transform(open_file) | views::transform(count_lines);
+    return vector<int>(view.begin(), view.end());
 }
 
 int main()
