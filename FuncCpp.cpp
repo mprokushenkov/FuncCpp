@@ -26,15 +26,35 @@ static vector<int> count_lines_in_files(const vector<string>& files)
     return vector<int>(view.begin(), view.end());
 }
 
+static double average_score(const vector<int>& scores)
+{
+    int sum = 0;
+
+    for (int score : scores)
+    {
+        sum += score;
+    }
+
+    return sum / static_cast<double>(scores.size());
+}
+
 int main()
 {
-    vector<string> files
-    {
-        "c:\\Users\\mprok\\AppData\\Local\\nvim-data\\lsp.log",
-        "c:\\Users\\mprok\\AppData\\Local\\nvim-data\\luasnip.log",
-        "c:\\Users\\mprok\\AppData\\Local\\nvim-data\\mason.log"
-    };
-
-    auto lines_count = count_lines_in_files(files);
-    fmt::print("{}\n", lines_count);
+    vector<int> scores{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    double average = average_score(scores);
+    fmt::print("Average is: {}", average);
+    return 0;
 }
+
+//int main()
+//{
+//    vector<string> files
+//    {
+//        "c:\\Users\\mprok\\AppData\\Local\\nvim-data\\lsp.log",
+//        "c:\\Users\\mprok\\AppData\\Local\\nvim-data\\luasnip.log",
+//        "c:\\Users\\mprok\\AppData\\Local\\nvim-data\\mason.log"
+//    };
+//
+//    auto lines_count = count_lines_in_files(files);
+//    fmt::print("{}\n", lines_count);
+//}
