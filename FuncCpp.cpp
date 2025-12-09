@@ -8,6 +8,7 @@
 #include <ranges>
 #include <string>
 #include <vector>
+#include <functional>
 
 using namespace std;
 
@@ -29,7 +30,8 @@ static vector<int> count_lines_in_files(const vector<string>& files)
 
 static double average_score(const vector<int>& scores)
 {
-    return accumulate(scores.cbegin(), scores.cend(), 0) / static_cast<double>(scores.size());
+    return accumulate(scores.cbegin(), scores.cend(), 0, plus<int>())
+        / static_cast<double>(scores.size());
 }
 
 int main()
