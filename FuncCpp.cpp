@@ -60,11 +60,72 @@ static string trim(string s)
     return trim_left(trim_right(move(s)));
 }
 
+struct person_t
+{
+    string name;
+    bool is_male;
+};
+
+static bool is_female(const person_t& person)
+{
+    return !person.is_male;
+}
+
+static bool is_not_female(const person_t& person)
+{
+    return person.is_male;
+}
+
+static string name(const person_t& person)
+{
+    return person.name;
+}
+
 int main()
 {
-    fmt::print("{}", trim("                            Hello!!!                 "));
+    auto printP = [&](const vector<person_t> people) {
+        for (const auto& p : people)
+        {
+            fmt::println("{}", p.name);
+        }
+    };
+
+    auto printS = [&](const vector<string> strings) {
+        for (const auto& s : strings)
+        {
+            fmt::println("{}", s);
+        }
+    };
+
+    vector<person_t> people
+    {
+        {"Peter", true}, {"Jane", false}, {"Tom", true}, {"Rose", false}, {"Martha", false}, {"David", true}
+    };
+
+    vector<person_t> females;
+
+    copy_if(people.cbegin(), people.cend(), back_inserter(females), is_female);
+
+    people.erase(remove_if(people.begin(), people.end(), is_not_female), people.end());
+
+    vector<string> names(females.size());
+    transform(females.cbegin(), females.cend(), names.begin(), name);
+
+    printP(females);
+    fmt::println("");
+    printP(people);
+    fmt::println("");
+    printS(names);
+
+
     return 0;
 }
+
+//int main()
+//{
+//    fmt::print("{}", trim("                            Hello!!!                 "));
+//    return 0;
+//}
 
 //int main()
 //{
