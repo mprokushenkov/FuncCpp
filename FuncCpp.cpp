@@ -81,16 +81,75 @@ static string name(const person_t& person)
     return person.name;
 }
 
+template <typename FilterFunction>
+vector<string> names_for_native(const vector<person_t>& people, FilterFunction filter)
+{
+    vector<string> result;
+
+    for (const person_t& person : people)
+    {
+        if (filter(person))
+        {
+            result.push_back(person.name);
+        }
+    }
+
+    return result;
+}
+
+//template <typename FilterFunction>
+//vector<string> names_for_recursive(const vector<person_t>& people, FilterFunction filter)
+//{
+//    if (people.empty())
+//    {
+//        return {};
+//    }
+//
+//    const auto head = people.front();
+//    const auto processed_tail = names_for_recursive(tail(people), filter);
+//
+//    if (filter(head))
+//    {
+//        return prepend(name(head), processed_tail);
+//    }
+//
+//    return processed_tail;
+//}
+
+template <typename FilterFunction, typename Iterator>
+static vector<string> names_for_helper(
+    Iterator people_begin,
+    Iterator people_end,
+    FilterFunction filter,
+    vector<string> previously_collected)
+{
+    if (people_begin == people_end)
+    {
+        return previously_collected;
+    }
+
+    const auto head = *people_begin;
+
+    if (filter(head))
+    {
+        previously_collected.push_back(name(head));
+    }
+
+    return names_for_helper(people_begin + 1, people_end, filter, move(previously_collected));
+}
+
+template <typename FilterFunction, typename Iterator>
+static vector<string> names_for(
+    Iterator people_begin,
+    Iterator people_end,
+    FilterFunction filter)
+{
+    return names_for_helper(people_begin, people_end, filter, {});
+}
+
 int main()
 {
-    auto printP = [&](const vector<person_t> people) {
-        for (const auto& p : people)
-        {
-            fmt::println("{}", p.name);
-        }
-    };
-
-    auto printS = [&](const vector<string> strings) {
+    auto print = [&](const vector<string> strings) {
         for (const auto& s : strings)
         {
             fmt::println("{}", s);
@@ -102,24 +161,51 @@ int main()
         {"Peter", true}, {"Jane", false}, {"Tom", true}, {"Rose", false}, {"Martha", false}, {"David", true}
     };
 
-    vector<person_t> females;
-
-    copy_if(people.cbegin(), people.cend(), back_inserter(females), is_female);
-
-    people.erase(remove_if(people.begin(), people.end(), is_not_female), people.end());
-
-    vector<string> names(females.size());
-    transform(females.cbegin(), females.cend(), names.begin(), name);
-
-    printP(females);
-    fmt::println("");
-    printP(people);
-    fmt::println("");
-    printS(names);
-
+    vector<string> names = names_for(people.begin(), people.end(), is_female);
+    print(names);
 
     return 0;
 }
+
+//int main()
+//{
+//    auto printP = [&](const vector<person_t> people) {
+//        for (const auto& p : people)
+//        {
+//            fmt::println("{}", p.name);
+//        }
+//    };
+//
+//    auto printS = [&](const vector<string> strings) {
+//        for (const auto& s : strings)
+//        {
+//            fmt::println("{}", s);
+//        }
+//    };
+//
+//    vector<person_t> people
+//    {
+//        {"Peter", true}, {"Jane", false}, {"Tom", true}, {"Rose", false}, {"Martha", false}, {"David", true}
+//    };
+//
+//    vector<person_t> females;
+//
+//    copy_if(people.cbegin(), people.cend(), back_inserter(females), is_female);
+//
+//    people.erase(remove_if(people.begin(), people.end(), is_not_female), people.end());
+//
+//    vector<string> names(females.size());
+//    transform(females.cbegin(), females.cend(), names.begin(), name);
+//
+//    printP(females);
+//    fmt::println("");
+//    printP(people);
+//    fmt::println("");
+//    printS(names);
+//
+//
+//    return 0;
+//}
 
 //int main()
 //{
