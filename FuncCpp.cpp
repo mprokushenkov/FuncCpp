@@ -64,6 +64,7 @@ struct person_t
 {
     string name;
     bool is_male;
+    int age;
 };
 
 static bool is_female(const person_t& person)
@@ -167,39 +168,71 @@ public:
 
 };
 
-int main()
-{
-    auto ask_ptr = &ask;
-    fmt::println("{}", ask_ptr());
-
-    auto ask_ref = ask;
-    fmt::println("{}", ask_ref());
-
-    convertible_to_function_ptr ask_wrapper;
-    fmt::println("{}", ask_wrapper());
-
-    return 0;
-}
-
 //int main()
 //{
-//    auto print = [&](const vector<string> strings) {
-//        for (const auto& s : strings)
-//        {
-//            fmt::println("{}", s);
-//        }
-//    };
+//    auto ask_ptr = &ask;
+//    fmt::println("{}", ask_ptr());
 //
-//    vector<person_t> people
-//    {
-//        {"Peter", true}, {"Jane", false}, {"Tom", true}, {"Rose", false}, {"Martha", false}, {"David", true}
-//    };
+//    auto ask_ref = ask;
+//    fmt::println("{}", ask_ref());
 //
-//    vector<string> names = names_for(people.begin(), people.end(), is_female);
-//    print(names);
+//    convertible_to_function_ptr ask_wrapper;
+//    fmt::println("{}", ask_wrapper());
 //
 //    return 0;
 //}
+
+//static bool older_than_42(const person_t& person)
+//{
+//    return person.age > 42;
+//}
+
+class older_than
+{
+public:
+    older_than(int limit) : _limit(limit)
+    {
+    }
+
+    bool operator()(const person_t& person)
+    {
+        return person.age > _limit;
+    }
+
+private:
+    int _limit;
+};
+
+int main()
+{
+    auto print = [&](const vector<string> strings) {
+        for (const auto& s : strings)
+        {
+            fmt::println("{}", s);
+        }
+    };
+
+    vector<person_t> people
+    {
+        {"Peter", true, 50},
+        {"Jane", false, 22},
+        {"Tom", true, 33},
+        {"Rose", false, 56},
+        {"Martha", false, 16},
+        {"David", true, 43}
+    };
+
+    older_than older_than_42(42);
+    older_than older_than_44(44);
+
+    //vector<string> names = names_for(people.begin(), people.end(), older_than_42);
+    //print(names);
+
+    vector<string> names = names_for(people.begin(), people.end(), older_than_44);
+    print(names);
+
+    return 0;
+}
 
 //int main()
 //{
