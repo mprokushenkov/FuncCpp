@@ -147,6 +147,12 @@ static vector<string> names_for(
     return names_for_helper(people_begin, people_end, filter, {});
 }
 
+template <typename Object, typename Function>
+decltype(auto) call_on_object(Object&& object, Function function)
+{
+    return function(forward<Object>(object));
+}
+
 int main()
 {
     auto print = [&](const vector<string> strings) {
