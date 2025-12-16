@@ -153,25 +153,53 @@ decltype(auto) call_on_object(Object&& object, Function function)
     return function(forward<Object>(object));
 }
 
+int ask() { return 42; }
+
+typedef decltype(ask)* function_ptr;
+
+class convertible_to_function_ptr
+{
+public:
+    operator function_ptr()
+    {
+        return ask;
+    }
+
+};
+
 int main()
 {
-    auto print = [&](const vector<string> strings) {
-        for (const auto& s : strings)
-        {
-            fmt::println("{}", s);
-        }
-    };
+    auto ask_ptr = &ask;
+    fmt::println("{}", ask_ptr());
 
-    vector<person_t> people
-    {
-        {"Peter", true}, {"Jane", false}, {"Tom", true}, {"Rose", false}, {"Martha", false}, {"David", true}
-    };
+    auto ask_ref = ask;
+    fmt::println("{}", ask_ref());
 
-    vector<string> names = names_for(people.begin(), people.end(), is_female);
-    print(names);
+    convertible_to_function_ptr ask_wrapper;
+    fmt::println("{}", ask_wrapper());
 
     return 0;
 }
+
+//int main()
+//{
+//    auto print = [&](const vector<string> strings) {
+//        for (const auto& s : strings)
+//        {
+//            fmt::println("{}", s);
+//        }
+//    };
+//
+//    vector<person_t> people
+//    {
+//        {"Peter", true}, {"Jane", false}, {"Tom", true}, {"Rose", false}, {"Martha", false}, {"David", true}
+//    };
+//
+//    vector<string> names = names_for(people.begin(), people.end(), is_female);
+//    print(names);
+//
+//    return 0;
+//}
 
 //int main()
 //{
