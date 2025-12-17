@@ -194,9 +194,10 @@ public:
     {
     }
 
-    bool operator()(const person_t& person)
+    template<typename T>
+    bool operator()(T&& object)
     {
-        return person.age > _limit;
+        return forward<T>(object).age > _limit;
     }
 
 private:
