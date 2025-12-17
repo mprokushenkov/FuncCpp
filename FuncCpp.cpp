@@ -204,36 +204,71 @@ private:
     int _limit;
 };
 
+class error_test_t
+{
+public:
+    error_test_t(bool error = true) : _error(error)
+    {
+    }
+
+    template<typename T>
+    bool operator()(T&& value) const
+    {
+        return forward<T>(value).error();
+    }
+
+    error_test_t operator==(bool flag) const
+    {
+        return error_test_t(flag ? _error : !_error);
+    }
+
+    error_test_t operator!() const
+    {
+        return error_test_t(!_error);
+    }
+
+private:
+    bool _error;
+};
+
+error_test_t error(true);
+error_test_t no_error(false);
+
 int main()
 {
-    auto print = [&](const vector<string> strings) {
-        for (const auto& s : strings)
-        {
-            fmt::println("{}", s);
-        }
-    };
-
-    vector<person_t> people
-    {
-        {"Peter", true, 50},
-        {"Jane", false, 22},
-        {"Tom", true, 33},
-        {"Rose", false, 56},
-        {"Martha", false, 16},
-        {"David", true, 43}
-    };
-
-    older_than older_than_42(42);
-    older_than older_than_44(44);
-
-    //vector<string> names = names_for(people.begin(), people.end(), older_than_42);
-    //print(names);
-
-    vector<string> names = names_for(people.begin(), people.end(), older_than_44);
-    print(names);
-
     return 0;
 }
+
+//int main()
+//{
+//    auto print = [&](const vector<string> strings) {
+//        for (const auto& s : strings)
+//        {
+//            fmt::println("{}", s);
+//        }
+//    };
+//
+//    vector<person_t> people
+//    {
+//        {"Peter", true, 50},
+//        {"Jane", false, 22},
+//        {"Tom", true, 33},
+//        {"Rose", false, 56},
+//        {"Martha", false, 16},
+//        {"David", true, 43}
+//    };
+//
+//    older_than older_than_42(42);
+//    older_than older_than_44(44);
+//
+//    //vector<string> names = names_for(people.begin(), people.end(), older_than_42);
+//    //print(names);
+//
+//    vector<string> names = names_for(people.begin(), people.end(), older_than_44);
+//    print(names);
+//
+//    return 0;
+//}
 
 //int main()
 //{
