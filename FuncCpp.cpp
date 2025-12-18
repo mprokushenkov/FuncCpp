@@ -234,10 +234,6 @@ private:
 error_test_t error(true);
 error_test_t no_error(false);
 
-int main()
-{
-    return 0;
-}
 
 //int main()
 //{
