@@ -130,6 +130,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Ch4.cpp" />
     <ClCompile Include="FuncCpp.cpp" />
     <ClCompile Include="UsePhoenix.cpp" />
     <ClCompile Include="UseStdFunction.cpp" />

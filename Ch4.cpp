@@ -1,0 +1,66 @@
+#include <algorithm>
+#include <vector>
+#include "fmt/base.h"
+#include "fmt/ranges.h"
+
+class greater_than
+{
+public:
+    greater_than(int value) : _value(value)
+    {
+    }
+
+    bool operator()(int arg) const
+    {
+        return arg > _value;
+    }
+
+private:
+    int _value;
+};
+
+template<typename Function, typename SecondArgType>
+class partial_application_on_2nd_impl
+{
+public:
+    partial_application_on_2nd_impl(Function function, SecondArgType second_arg)
+        : _function(function), _second_arg(second_arg)
+    {
+    }
+
+    template<typename FirstArgType>
+    auto operator()(FirstArgType&& first_arg) const
+    {
+        return _function(std::forward<FirstArgType>(first_arg), _second_arg);
+    }
+
+private:
+    const Function _function;
+    const SecondArgType _second_arg;
+};
+
+template<typename Function, typename SecondArgType>
+static partial_application_on_2nd_impl<Function, SecondArgType> bind2nd(Function&& function, SecondArgType&& second_arg)
+{
+    return partial_application_on_2nd_impl<Function, SecondArgType>(std::forward<Function>(function), std::forward<SecondArgType>(second_arg));
+}
+
+int main()
+{
+    greater_than greater_than42(42);
+
+    fmt::print("{}\n", greater_than42(1));
+    fmt::print("{}\n", greater_than42(51));
+
+    std::vector<int> numbers{ 1, 43, 2, 65, 3, 12, 78 };
+    auto last = std::partition(numbers.begin(), numbers.end(), greater_than(6));
+    std::vector<int> result;
+    std::copy(numbers.begin(), last, back_inserter(result));
+    std::sort(result.begin(), result.end());
+    fmt::print("{}\n", result);
+
+    auto greater_than_8 = bind2nd(std::greater<int>(), 8);
+    fmt::print("{}\n", greater_than_8(5));
+
+    return 0;
+}
