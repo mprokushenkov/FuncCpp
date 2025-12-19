@@ -132,6 +132,7 @@
   <ItemGroup>
     <ClCompile Include="FuncCpp.cpp" />
     <ClCompile Include="UsePhoenix.cpp" />
+    <ClCompile Include="UseStdFunction.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
