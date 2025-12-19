@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <numbers>
 #include <vector>
 #include "fmt/base.h"
 #include "fmt/ranges.h"
@@ -47,20 +48,25 @@ static partial_application_on_2nd_impl<Function, SecondArgType> bind2nd(Function
 
 int main()
 {
-    greater_than greater_than42(42);
+    //greater_than greater_than42(42);
 
-    fmt::print("{}\n", greater_than42(1));
-    fmt::print("{}\n", greater_than42(51));
+    //fmt::print("{}\n", greater_than42(1));
+    //fmt::print("{}\n", greater_than42(51));
 
-    std::vector<int> numbers{ 1, 43, 2, 65, 3, 12, 78 };
-    auto last = std::partition(numbers.begin(), numbers.end(), greater_than(6));
-    std::vector<int> result;
-    std::copy(numbers.begin(), last, back_inserter(result));
-    std::sort(result.begin(), result.end());
-    fmt::print("{}\n", result);
+    //std::vector<int> numbers{ 1, 43, 2, 65, 3, 12, 78 };
+    //auto last = std::partition(numbers.begin(), numbers.end(), greater_than(6));
+    //std::vector<int> result;
+    //std::copy(numbers.begin(), last, back_inserter(result));
+    //std::sort(result.begin(), result.end());
+    //fmt::print("{}\n", result);
 
-    auto greater_than_8 = bind2nd(std::greater<int>(), 8);
-    fmt::print("{}\n", greater_than_8(5));
+    //auto greater_than_8 = bind2nd(std::greater<int>(), 8);
+    //fmt::print("{}\n", greater_than_8(5));
+
+    std::vector<double> degrees{ 0, 30, 45, 60 };
+    std::vector<double> radians(degrees.size());
+    std::transform(degrees.cbegin(), degrees.cend(), radians.begin(), bind2nd(std::multiplies<double>(), std::numbers::pi / 180));
+    fmt::print("{}\n", radians);
 
     return 0;
 }
