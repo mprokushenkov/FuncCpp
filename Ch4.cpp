@@ -4,6 +4,35 @@
 #include <vector>
 #include "fmt/base.h"
 #include "fmt/ranges.h"
+#include <iostream>
+
+class person_t
+{
+public:
+    person_t(const std::string name, const std::string surname) : _name(name), _surname(surname)
+    {
+    }
+
+    std::string name() const
+    {
+        return _name;
+    }
+
+    std::string surname() const
+    {
+        return _surname;
+    }
+
+    enum class output_format_t
+    {
+        name_only,
+        full_name
+    };
+
+private:
+    std::string _name;
+    std::string _surname;
+};
 
 class greater_than
 {
@@ -45,6 +74,18 @@ template<typename Function, typename SecondArgType>
 static partial_application_on_2nd_impl<Function, SecondArgType> bind2nd(Function&& function, SecondArgType&& second_arg)
 {
     return partial_application_on_2nd_impl<Function, SecondArgType>(std::forward<Function>(function), std::forward<SecondArgType>(second_arg));
+}
+
+void print_person(const person_t& person, std::ostream& out, person_t::output_format_t format)
+{
+    if (format == person_t::output_format_t::name_only)
+    {
+        out << person.name()  << '\n';
+    }
+    else if (format == person_t::output_format_t::full_name)
+    {
+        out << person.name()  << ' ' << person.surname() << '\n';
+    }
 }
 
 int main()
