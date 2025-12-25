@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <functional>
 #include <numbers>
 #include <vector>
 #include "fmt/base.h"
@@ -63,10 +64,19 @@ int main()
     //auto greater_than_8 = bind2nd(std::greater<int>(), 8);
     //fmt::print("{}\n", greater_than_8(5));
 
-    std::vector<double> degrees{ 0, 30, 45, 60 };
-    std::vector<double> radians(degrees.size());
-    std::transform(degrees.cbegin(), degrees.cend(), radians.begin(), bind2nd(std::multiplies<double>(), std::numbers::pi / 180));
-    fmt::print("{}\n", radians);
+    //std::vector<double> degrees{ 0, 30, 45, 60 };
+    //std::vector<double> radians(degrees.size());
+    //std::transform(degrees.cbegin(), degrees.cend(), radians.begin(), bind2nd(std::multiplies<double>(), std::numbers::pi / 180));
+    //fmt::print("{}\n", radians);
+    
+    //auto bound = std::bind(std::greater<double>(), 56, 42);
+    //fmt::print("{}\n", bound());
+
+    using namespace std::placeholders;
+    auto is_greater_than_42 = std::bind(std::greater<double>(), _1, 42);
+    auto is_less_than_42 = std::bind(std::greater<double>(), 42, _1);
+    fmt::print("{}\n", is_greater_than_42(45));
+    fmt::print("{}\n", is_less_than_42(23));
 
     return 0;
 }
