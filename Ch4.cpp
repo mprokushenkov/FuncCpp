@@ -73,10 +73,16 @@ int main()
     //fmt::print("{}\n", bound());
 
     using namespace std::placeholders;
-    auto is_greater_than_42 = std::bind(std::greater<double>(), _1, 42);
-    auto is_less_than_42 = std::bind(std::greater<double>(), 42, _1);
-    fmt::print("{}\n", is_greater_than_42(45));
-    fmt::print("{}\n", is_less_than_42(23));
+
+    //auto is_greater_than_42 = std::bind(std::greater<double>(), _1, 42);
+    //auto is_less_than_42 = std::bind(std::greater<double>(), 42, _1);
+    //fmt::print("{}\n", is_greater_than_42(45));
+    //fmt::print("{}\n", is_less_than_42(23));
+
+    std::vector<int> numbers{ 23, 4, 12, 45, 789 };
+    std::sort(numbers.begin(), numbers.end(), std::bind(std::greater<int>(), _2, _1));
+    fmt::print("{}\n",numbers);
+
 
     return 0;
 }
