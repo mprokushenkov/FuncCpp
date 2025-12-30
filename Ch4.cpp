@@ -29,64 +29,76 @@ public:
         full_name
     };
 
+    void print(std::ostream& out, person_t::output_format_t format) const
+    {
+        if (format == person_t::output_format_t::name_only)
+        {
+            out << name() << '\n';
+        }
+        else if (format == person_t::output_format_t::full_name)
+        {
+            out << name() << ' ' << surname() << '\n';
+        }
+    }
+
 private:
     std::string _name;
     std::string _surname;
 };
 
-class greater_than
-{
-public:
-    greater_than(int value) : _value(value)
-    {
-    }
+//class greater_than
+//{
+//public:
+//    greater_than(int value) : _value(value)
+//    {
+//    }
+//
+//    bool operator()(int arg) const
+//    {
+//        return arg > _value;
+//    }
+//
+//private:
+//    int _value;
+//};
 
-    bool operator()(int arg) const
-    {
-        return arg > _value;
-    }
+//template<typename Function, typename SecondArgType>
+//class partial_application_on_2nd_impl
+//{
+//public:
+//    partial_application_on_2nd_impl(Function function, SecondArgType second_arg)
+//        : _function(function), _second_arg(second_arg)
+//    {
+//    }
+//
+//    template<typename FirstArgType>
+//    auto operator()(FirstArgType&& first_arg) const
+//    {
+//        return _function(std::forward<FirstArgType>(first_arg), _second_arg);
+//    }
+//
+//private:
+//    const Function _function;
+//    const SecondArgType _second_arg;
+//};
+//
+//template<typename Function, typename SecondArgType>
+//static partial_application_on_2nd_impl<Function, SecondArgType> bind2nd(Function&& function, SecondArgType&& second_arg)
+//{
+//    return partial_application_on_2nd_impl<Function, SecondArgType>(std::forward<Function>(function), std::forward<SecondArgType>(second_arg));
+//}
 
-private:
-    int _value;
-};
-
-template<typename Function, typename SecondArgType>
-class partial_application_on_2nd_impl
-{
-public:
-    partial_application_on_2nd_impl(Function function, SecondArgType second_arg)
-        : _function(function), _second_arg(second_arg)
-    {
-    }
-
-    template<typename FirstArgType>
-    auto operator()(FirstArgType&& first_arg) const
-    {
-        return _function(std::forward<FirstArgType>(first_arg), _second_arg);
-    }
-
-private:
-    const Function _function;
-    const SecondArgType _second_arg;
-};
-
-template<typename Function, typename SecondArgType>
-static partial_application_on_2nd_impl<Function, SecondArgType> bind2nd(Function&& function, SecondArgType&& second_arg)
-{
-    return partial_application_on_2nd_impl<Function, SecondArgType>(std::forward<Function>(function), std::forward<SecondArgType>(second_arg));
-}
-
-static void print_person(const person_t& person, std::ostream& out, person_t::output_format_t format)
-{
-    if (format == person_t::output_format_t::name_only)
-    {
-        out << person.name() << '\n';
-    }
-    else if (format == person_t::output_format_t::full_name)
-    {
-        out << person.name() << ' ' << person.surname() << '\n';
-    }
-}
+//static void print_person(const person_t& person, std::ostream& out, person_t::output_format_t format)
+//{
+//    if (format == person_t::output_format_t::name_only)
+//    {
+//        out << person.name() << '\n';
+//    }
+//    else if (format == person_t::output_format_t::full_name)
+//    {
+//        out << person.name() << ' ' << person.surname() << '\n';
+//    }
+//}
 
 int main()
 {
@@ -129,17 +141,17 @@ int main()
     std::for_each(
         people.cbegin(),
         people.cend(),
-        std::bind(print_person, _1, std::ref(std::cout), person_t::output_format_t::full_name));
+        std::bind(&person_t::print, _1, std::ref(std::cout), person_t::output_format_t::full_name));
 
-    std::for_each(
-        people.cbegin(),
-        people.cend(),
-        std::bind(print_person, _1, std::ref(std::cout), person_t::output_format_t::name_only));
+    //std::for_each(
+    //    people.cbegin(),
+    //    people.cend(),
+    //    std::bind(print_person, _1, std::ref(std::cout), person_t::output_format_t::name_only));
 
-    std::for_each(
-        people.cbegin(),
-        people.cend(),
-        [](const person_t& p) { print_person(p, std::cout, person_t::output_format_t::full_name); });
+    //std::for_each(
+    //    people.cbegin(),
+    //    people.cend(),
+    //    [](const person_t& p) { print_person(p, std::cout, person_t::output_format_t::full_name); });
 
 
 
