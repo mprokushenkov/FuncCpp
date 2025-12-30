@@ -76,15 +76,15 @@ static partial_application_on_2nd_impl<Function, SecondArgType> bind2nd(Function
     return partial_application_on_2nd_impl<Function, SecondArgType>(std::forward<Function>(function), std::forward<SecondArgType>(second_arg));
 }
 
-void print_person(const person_t& person, std::ostream& out, person_t::output_format_t format)
+static void print_person(const person_t& person, std::ostream& out, person_t::output_format_t format)
 {
     if (format == person_t::output_format_t::name_only)
     {
-        out << person.name()  << '\n';
+        out << person.name() << '\n';
     }
     else if (format == person_t::output_format_t::full_name)
     {
-        out << person.name()  << ' ' << person.surname() << '\n';
+        out << person.name() << ' ' << person.surname() << '\n';
     }
 }
 
@@ -109,7 +109,7 @@ int main()
     //std::vector<double> radians(degrees.size());
     //std::transform(degrees.cbegin(), degrees.cend(), radians.begin(), bind2nd(std::multiplies<double>(), std::numbers::pi / 180));
     //fmt::print("{}\n", radians);
-    
+
     //auto bound = std::bind(std::greater<double>(), 56, 42);
     //fmt::print("{}\n", bound());
 
@@ -120,9 +120,27 @@ int main()
     //fmt::print("{}\n", is_greater_than_42(45));
     //fmt::print("{}\n", is_less_than_42(23));
 
-    std::vector<int> numbers{ 23, 4, 12, 45, 789 };
-    std::sort(numbers.begin(), numbers.end(), std::bind(std::greater<int>(), _2, _1));
-    fmt::print("{}\n",numbers);
+    //std::vector<int> numbers{ 23, 4, 12, 45, 789 };
+    //std::sort(numbers.begin(), numbers.end(), std::bind(std::greater<int>(), _2, _1));
+    //fmt::print("{}\n",numbers);
+
+    std::vector<person_t> people{ {"Mikhail", "Prokushenkov"}, {"John", "Doe"}, {"Paul", "McCartney"} };
+
+    std::for_each(
+        people.cbegin(),
+        people.cend(),
+        std::bind(print_person, _1, std::ref(std::cout), person_t::output_format_t::full_name));
+
+    std::for_each(
+        people.cbegin(),
+        people.cend(),
+        std::bind(print_person, _1, std::ref(std::cout), person_t::output_format_t::name_only));
+
+    std::for_each(
+        people.cbegin(),
+        people.cend(),
+        [](const person_t& p) { print_person(p, std::cout, person_t::output_format_t::full_name); });
+
 
 
     return 0;
