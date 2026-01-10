@@ -88,20 +88,43 @@ private:
 //    return partial_application_on_2nd_impl<Function, SecondArgType>(std::forward<Function>(function), std::forward<SecondArgType>(second_arg));
 //}
 
-//static void print_person(const person_t& person, std::ostream& out, person_t::output_format_t format)
-//{
-//    if (format == person_t::output_format_t::name_only)
-//    {
-//        out << person.name() << '\n';
-//    }
-//    else if (format == person_t::output_format_t::full_name)
-//    {
-//        out << person.name() << ' ' << person.surname() << '\n';
-//    }
-//}
+static void print_person(const person_t& person, std::ostream& out, person_t::output_format_t format)
+{
+    if (format == person_t::output_format_t::name_only)
+    {
+        out << person.name() << '\n';
+    }
+    else if (format == person_t::output_format_t::full_name)
+    {
+        out << person.name() << ' ' << person.surname() << '\n';
+    }
+}
+
+
+static auto print_person(const person_t& person)
+{
+    return [&](std::ostream& out)
+    {
+        return [&](person_t::output_format_t format)
+        {
+            print_person(person, out, format);
+        };
+    };
+}
+
+static bool greater(double lhs, double rhs)
+{
+    return lhs > rhs;
+}
+
+static auto greater_curried(double lhs)
+{
+    return [lhs](double rhs) { return lhs > rhs; };
+}
 
 int main()
 {
+    //fmt::print("{}", greater_curried(42)(12));
     //greater_than greater_than42(42);
 
     //fmt::print("{}\n", greater_than42(1));
@@ -125,7 +148,7 @@ int main()
     //auto bound = std::bind(std::greater<double>(), 56, 42);
     //fmt::print("{}\n", bound());
 
-    using namespace std::placeholders;
+    //using namespace std::placeholders;
 
     //auto is_greater_than_42 = std::bind(std::greater<double>(), _1, 42);
     //auto is_less_than_42 = std::bind(std::greater<double>(), 42, _1);
@@ -138,20 +161,20 @@ int main()
 
     std::vector<person_t> people{ {"Mikhail", "Prokushenkov"}, {"John", "Doe"}, {"Paul", "McCartney"} };
 
-    std::for_each(
-        people.cbegin(),
-        people.cend(),
-        std::bind(&person_t::print, _1, std::ref(std::cout), person_t::output_format_t::full_name));
+    //std::for_each(
+    //    people.cbegin(),
+    //    people.cend(),
+    //    std::bind(&person_t::print, _1, std::ref(std::cout), person_t::output_format_t::full_name));
 
     //std::for_each(
     //    people.cbegin(),
     //    people.cend(),
     //    std::bind(print_person, _1, std::ref(std::cout), person_t::output_format_t::name_only));
 
-    //std::for_each(
-    //    people.cbegin(),
-    //    people.cend(),
-    //    [](const person_t& p) { print_person(p, std::cout, person_t::output_format_t::full_name); });
+    std::for_each(
+        people.cbegin(),
+        people.cend(),
+        [](const person_t& p) { print_person(p)(std::cout)(person_t::output_format_t::full_name); });
 
 
 
