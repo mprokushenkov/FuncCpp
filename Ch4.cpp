@@ -122,8 +122,8 @@ static auto greater_curried(double lhs)
     return [lhs](double rhs) { return lhs > rhs; };
 }
 
-int main()
-{
+//int main()
+//{
     //fmt::print("{}", greater_curried(42)(12));
     //greater_than greater_than42(42);
 
@@ -171,12 +171,12 @@ int main()
     //    people.cend(),
     //    std::bind(print_person, _1, std::ref(std::cout), person_t::output_format_t::name_only));
 
-    std::for_each(
-        people.cbegin(),
-        people.cend(),
-        [](const person_t& p) { print_person(p)(std::cout)(person_t::output_format_t::full_name); });
-
-
-
-    return 0;
-}
+//    std::for_each(
+//        people.cbegin(),
+//        people.cend(),
+//        [](const person_t& p) { print_person(p)(std::cout)(person_t::output_format_t::full_name); });
+//
+//
+//
+//    return 0;
+//}
