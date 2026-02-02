@@ -132,6 +132,8 @@
   <ItemGroup>
     <ClCompile Include="Ch4.cpp" />
     <ClCompile Include="Ch4Composition.cpp" />
+    <ClCompile Include="Ch5.cpp" />
+    <ClCompile Include="Ch6.cpp" />
     <ClCompile Include="FuncCpp.cpp" />
     <ClCompile Include="UsePhoenix.cpp" />
     <ClCompile Include="UseStdFunction.cpp" />

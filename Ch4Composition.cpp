@@ -97,9 +97,9 @@ static void print_common_words(const string& file_path)
     );
 }
 
-int main()
-{
-    const string file_path = R"(D:\Projects\Programming\Tests\FuncCpp\LoremImpsum.txt)";
-    print_common_words(file_path);
-    return 0;
-}
+//int main()
+//{
+//    const string file_path = R"(D:\Projects\Programming\Tests\FuncCpp\LoremImpsum.txt)";
+//    print_common_words(file_path);
+//    return 0;
+//}
